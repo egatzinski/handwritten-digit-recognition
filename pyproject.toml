@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digitsheet"
+version = "1.0.0"
+description = "Turn photos of handwritten number tables into CSV files."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Evgeni Gatsinski" }]
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2",
+  "pandas>=2.2",
+  "opencv-python-headless>=4.10",
+  "onnxruntime>=1.20",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.6", "torchvision>=0.21", "ultralytics>=8.3", "onnx>=1.17", "onnxslim>=0.1.40"]
+dev = ["pytest>=8", "ruff>=0.6", "onnx>=1.17", "nbformat>=5", "nbconvert>=7", "ipykernel>=6", "matplotlib>=3.8"]
+
+[project.scripts]
+digitsheet = "digitsheet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "D", "N"]
+ignore = ["D105", "D107", "N803", "N806"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"notebooks/*" = ["D", "E402"]

@@ -1,0 +1,5 @@
+# Runtime dependencies (pinned versions used for the published results).
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+pandas==3.1.2
