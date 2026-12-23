@@ -50,7 +50,7 @@ flowchart LR
     G --> H[CSV with confidences]
 ```
 
-- **Data.** Real MNIST digits are written into random tables, then tilted, blurred, unevenly lit and made noisy. Training sheets use only MNIST training digits and test sheets only MNIST test digits, so no digit is seen twice. Settings were chosen on separate validation sheets.
+- **Data.** Real MNIST digits are written into random tables, then tilted, blurred, unevenly lit and made noisy. Training sheets use only MNIST training digits and test sheets only MNIST test digits, so the models never saw a test digit during training. The YOLO models start from weights pretrained on COCO photos. Settings were chosen on separate validation sheets.
 - **Rows and columns.** Each number is linked to its nearest neighbour on the right, which keeps rows together on a slightly tilted page.
 - **Light to run.** The trained models are exported to ONNX and run on a CPU with ONNX Runtime. PyTorch and Ultralytics are only needed for training.
 
